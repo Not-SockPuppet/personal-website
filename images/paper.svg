@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+  <!-- Illustration for the research paper card: classical, quantum and hybrid computing
+       side by side. A drawing, not a figure from the paper. Colours match the site's
+       default "chart" palette. -->
+  <rect width="800" height="600" fill="#10161B"/>
+
+  <g stroke="#A7C4A0" stroke-width="1" opacity=".22">
+    <path d="M94 56h12M100 50v12M394 56h12M400 50v12M694 56h12M700 50v12"/>
+    <path d="M94 548h12M100 542v12M394 548h12M400 542v12M694 548h12M700 542v12"/>
+  </g>
+
+  <!-- column dividers -->
+  <path d="M275 120V480M525 120V480" stroke="#E9EEF0" stroke-width="1" opacity=".14"/>
+
+  <g fill="#818D95" font-size="15" letter-spacing="2.4" text-anchor="middle">
+    <text x="150" y="136">CLASSICAL</text><text x="400" y="136">QUANTUM</text><text x="650" y="136">HYBRID</text>
+  </g>
+
+  <!-- classical: a bit is 0 or 1 -->
+  <g stroke="#A7C4A0" stroke-width="2">
+    <rect x="86" y="236" width="56" height="72" fill="#A7C4A0"/>
+    <rect x="158" y="236" width="56" height="72" fill="none"/>
+  </g>
+  <g font-size="34" text-anchor="middle">
+    <text x="114" y="284" fill="#10161B">1</text><text x="186" y="284" fill="#A7C4A0">0</text>
+  </g>
+
+  <!-- quantum: a qubit as a point on a sphere -->
+  <g stroke="#8CCBF5" fill="none">
+    <circle cx="400" cy="272" r="78" stroke-width="2"/>
+    <ellipse cx="400" cy="272" rx="78" ry="24" stroke-width="1.3" opacity=".7"/>
+    <path d="M400 184V360" stroke-width="1.3" stroke-dasharray="4 6" opacity=".7"/>
+  </g>
+  <path d="M400 272L446 214" stroke="#FF6A4D" stroke-width="2.6"/>
+  <circle cx="446" cy="214" r="6.5" fill="#FF6A4D"/>
+  <circle cx="400" cy="272" r="3.5" fill="#8CCBF5"/>
+  <g fill="#8CCBF5" font-size="16" text-anchor="middle">
+    <text x="400" y="176">|0&#x27E9;</text><text x="400" y="384">|1&#x27E9;</text>
+  </g>
+
+  <!-- hybrid: a classical processor and a qubit passing work back and forth -->
+  <g stroke="#A7C4A0" stroke-width="2" fill="none">
+    <rect x="570" y="244" width="56" height="56"/>
+    <path d="M582 244v-10M598 244v-10M614 244v-10M582 300v10M598 300v10M614 300v10M570 256h-10M570 272h-10M570 288h-10"/>
+  </g>
+  <circle cx="712" cy="272" r="30" stroke="#8CCBF5" stroke-width="2" fill="none"/>
+  <ellipse cx="712" cy="272" rx="30" ry="9" stroke="#8CCBF5" stroke-width="1.2" fill="none" opacity=".7"/>
+  <g stroke="#FF6A4D" stroke-width="2" fill="none">
+    <path d="M610 228C640 196 688 196 708 234"/><path d="M708 234l-11-5M708 234l2-12"/>
+    <path d="M700 312C676 348 628 348 606 316"/><path d="M606 316l11 4M606 316l-1 12"/>
+  </g>
+
+  <!-- captions -->
+  <g fill="#AAB5BC" font-size="15" text-anchor="middle">
+    <text x="150" y="430">a bit is 0 or 1</text>
+    <text x="400" y="430">a qubit can be a</text><text x="400" y="452">blend of 0 and 1</text>
+    <text x="650" y="430">each handles the</text><text x="650" y="452">part it does best</text>
+  </g>
+
+  <text x="60" y="520" fill="#818D95" font-size="15" letter-spacing="2.4">ILLUSTRATION</text>
+</svg>

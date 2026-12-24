@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en" data-page="about">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<!-- This is the About page. It has the same body as index.html; js/page.js shows it its
+     own sections ("pages" in content.js). A change to the menu bar, the footer or any
+     section's layout has to be made in all three files.
+     The name and text on the page come from content.js. The lines below are what link
+     previews (iMessage, LinkedIn, Slack) show, so change them too if your name changes. -->
+<title>About | Lex Tungkasiri</title>
+<meta name="description" content="About Lex Tungkasiri, a high school student working in cybersecurity and open-source intelligence: background, research and development goals, tools, and interests.">
+<meta property="og:title" content="About Lex Tungkasiri">
+<meta property="og:description" content="Background, research and development goals, tools, and interests.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lex Tungkasiri">
+<meta property="og:locale" content="en_US">
+<meta name="author" content="Lex Tungkasiri">
+<!-- Lets search engines show the page with a large picture and a full-length description. -->
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<!-- The picture shown in link previews. Most services need the full address here, so once
+     the site is online change this to https://your-address/og-image.png -->
+<link rel="canonical" href="https://lex.tungkasiri.com/about.html">
+<meta property="og:url" content="https://lex.tungkasiri.com/about.html">
+<meta property="og:image" content="https://lex.tungkasiri.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Lex Tungkasiri, cybersecurity research and development">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Lex Tungkasiri">
+<meta name="twitter:description" content="Background, research and development goals, tools, and interests.">
+<meta name="twitter:image" content="https://lex.tungkasiri.com/og-image.png">
+<!-- Once the site is online, also put its address in content.js (siteUrl). The page then tells
+     search engines its official address and describes you to them in the form they read. -->
+<meta name="theme-color" content="#080B0E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080B0E'/%3E%3Cg fill='none' stroke='%238CCBF5' stroke-width='3'%3E%3Cpath d='M14 24V14h10M40 14h10v10M50 40v10H40M24 50H14V40'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FF6A4D'/%3E%3C/svg%3E">
+<!-- The typefaces are in the fonts/ folder and are set up at the top of css/style.css. -->
+<!-- The ?v= stamp on these file names makes browsers fetch the new files after an update,
+     in place of a copy they saved earlier. Change it (any new text works) whenever the site changes. -->
+<link rel="stylesheet" href="css/style.css?v=2026-12-24a">
+<script>
+/* Reduced motion: follows the visitor's system setting. Add ?motion=reduce to the address to preview it. */
+(function (d) {
+  var r = (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) || /[?&]motion=reduce\b/.test(location.search);
+  window.REDUCE_MOTION = !!r;
+  d.classList.add('js');
+  if (r) d.classList.add('reduce');
+})(document.documentElement);
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- Background: stars and a faint nebula. Decorative only: every piece of content is real text below. -->
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<!-- Shown only while the fly-through plays before the name. Any key, click or scroll also ends it. -->
+<button class="intro-skip mono" id="introSkip" type="button" hidden>Skip intro</button>
+
+<header class="nav" id="nav">
+  <a class="nav-id mono" href="index.html" aria-label="Lex Tungkasiri, home page"><span data-c="name"></span></a>
+  <nav class="nav-links mono" id="navLinks" aria-label="Sections"></nav>
+  <div class="nav-tools">
+    <button class="tool" id="motionBtn" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion" data-trk="Pause motion">
+      <svg class="ic-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+      <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>
+    </button>
+    <button class="tool" id="paletteBtn" type="button" aria-label="Change color palette" title="Change color palette" data-trk="Change palette">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="p1" cx="12" cy="7.6" r="4.1"/><circle class="p2" cx="7.4" cy="15.4" r="4.1"/><circle class="p3" cx="16.6" cy="15.4" r="4.1"/></svg>
+    </button>
+    <!-- These two stay hidden until their scripts (js/seen.js, js/console.js) have loaded. -->
+    <button class="tool tool-x" id="seenBtn" type="button" data-do="seen" aria-label="What this page can see about you" title="What this page can see about you" data-trk="What this page sees" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg>
+    </button>
+    <button class="tool tool-x" id="conBtn" type="button" data-do="console" aria-label="Open the command console (press /)" title="Command console (press /)" data-trk="Open console" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l4 4-4 4M12.5 16H19"/></svg>
+    </button>
+  </div>
+  <a class="nav-cta mono magnetic" href="#contact"><span>Contact</span></a>
+  <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav id="menuLinks" aria-label="Sections, mobile"></nav>
+  <div class="menu-tools mono">
+    <button type="button" data-do="seen" hidden>What this page can see about you</button>
+    <button type="button" data-do="console" hidden>Command console</button>
+    <button type="button" data-do="resume" hidden>R&eacute;sum&eacute; (PDF)</button>
+  </div>
+</div>
+
+<!-- Side ruler: a scale down the right edge with a longer tick for each section and a
+     marker for where you are. Shown on every screen size. With a mouse on a wide screen
+     the section ticks can be clicked; the menu above carries the same links. -->
+<div class="rail" id="rail" aria-hidden="true"></div>
+
+<main id="main">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-label="Introduction" data-field="1" hidden>
+    <div class="hero-meta mono">
+      <span class="hero-tag"><span data-scramble id="heroTag">Portfolio / 2026</span><span class="hero-dtg" id="dtg" aria-hidden="true" title="Date-time group: day, time in UTC, month, year"></span></span>
+      <span class="hero-status" data-c="status"></span>
+    </div>
+
+    <div class="hero-main">
+      <!-- The name is written here as well so that it is in the page's own HTML for search
+           engines and link previews. content.js replaces it as soon as the page runs. -->
+      <h1 class="hero-name serif" id="heroName">Lex Tungkasiri</h1>
+
+      <div class="hero-side">
+        <p class="hero-roles mono" aria-hidden="true"><span class="br">[</span><span id="heroRole"></span><span class="br">]</span></p>
+        <p class="sr-only" id="heroRolesText"></p>
+        <p class="hero-intro" data-c="intro"></p>
+        <ul class="hero-points" id="heroPoints" aria-label="Areas of expertise"></ul>
+        <div class="hero-cta">
+          <a class="btn btn-solid magnetic" href="#projects"><span>See my work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 8v9H8"/></svg></a>
+          <a class="btn btn-line magnetic" href="#contact"><span>Get in touch</span></a>
+        </div>
+        <ul class="hero-links mono" id="heroLinks"></ul>
+      </div>
+
+      <!-- the portrait, beside the introduction (profile.imageAtTop in content.js) -->
+      <div class="hero-photo" id="heroPhoto"></div>
+    </div>
+
+    <ul class="hero-stats" id="heroStats"></ul>
+  </section>
+
+  <!-- ================= PAGE HEADING (Playground page) ================= -->
+  <section class="page-head" id="pageHead" aria-labelledby="pageTitle" data-field="1" hidden>
+    <h1 class="sec-title page-title serif" id="pageTitle">Playground</h1>
+    <p class="page-lead" id="pageLead"></p>
+  </section>
+
+  <!-- ================= PLAYGROUND (a card for each effect; "playground" in content.js) ================= -->
+  <section class="play" id="play" aria-labelledby="t-play" hidden>
+    <h2 class="kit-h mono" id="t-play">What is on this page</h2>
+    <ul class="play-list" id="playList"></ul>
+  </section>
+
+  <!-- ================= SOLAR SYSTEM (a map of the site; Playground page) ================= -->
+  <!-- The star is the profile and each planet is one section. js/system.js draws it and
+       site.js fills in the panel from content.js. -->
+  <section class="sys" id="system" aria-labelledby="t-system" data-field="0.9">
+    <header class="sys-head rv">
+      <h2 class="kit-h mono" id="t-system">Map of this site</h2>
+      <p class="sys-hint">Each planet is one section. Select one to see what it covers.</p>
+    </header>
+    <div class="sys-grid rv">
+      <div class="sys-stage" id="sysStage">
+        <canvas id="sysCanvas" aria-hidden="true"></canvas>
+        <div class="sys-layer" id="sysLayer" role="group" aria-label="Sections of this site"></div>
+      </div>
+      <div class="sys-read" id="sysRead">
+        <div class="sys-top">
+          <canvas class="sys-port" id="sysPort" aria-hidden="true"></canvas>
+          <p class="sys-kicker mono" id="sysKicker"></p>
+        </div>
+        <div class="sys-body" id="sysBody">
+          <h3 class="sys-title serif"></h3>
+          <p class="sys-text"></p>
+          <ul class="sys-list"></ul>
+        </div>
+        <div class="sys-foot">
+          <a class="card-link" id="sysGo" href="#profile"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+          <div class="sys-step">
+            <button type="button" id="sysPrev" aria-label="Previous" data-trk="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <span id="sysCount" aria-hidden="true"></span>
+            <button type="button" id="sysNext" aria-label="Next" data-trk="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+        <p class="sr-only" id="sysLive" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MOVING TEXT (Playground page) ================= -->
+  <div class="marquee" aria-hidden="true" id="marquee">
+    <div class="mq-row serif" data-dir="1"><div class="mq-in"></div></div>
+    <div class="mq-row serif" data-dir="-1"><div class="mq-in"></div></div>
+  </div>
+
+  <!-- The sections below are shown on the page that lists them under "pages" in
+       content.js, in that order, and numbered to match. -->
+
+  <!-- ================= ABOUT (the profile; About page) ================= -->
+  <section class="sec" id="profile" aria-labelledby="t-profile">
+    <header class="sec-head">
+      <span class="sec-no mono" aria-hidden="true"></span>
+      <h2 class="sec-title serif" id="t-profile" data-split>About</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </header>
+    <div class="profile">
+      <div class="profile-photo" id="profilePhoto"></div>
+      <div class="profile-text">
+        <p class="lead serif" id="profileLead" data-illuminate></p>
+        <div class="prose" id="profileBody"></div>
+        <ul class="chips mono" id="profileInterests" aria-label="Interests"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH AND DEVELOPMENT ================= -->
+  <section class="sec" id="research" aria-labelledby="t-research">
+    <header class="sec-head">
+      <span class="sec-no mono" aria-hidden="true"></span>
+      <h2 class="sec-title serif" id="t-research" data-split>Research and development</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </header>
+    <p class="lead lead-wide serif" id="researchLead" data-illuminate></p>
+    <ol class="areas" id="researchAreas"></ol>
+    <div class="direction" id="direction">
+      <h3 class="kit-h mono rv">Direction</h3>
+      <p class="lead serif" id="directionLead" data-illuminate></p>
+      <ol class="pillars" id="pillars"></ol>
+      <div class="sectors" id="sectors"></div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section class="sec" id="experience" aria-labelledby="t-experience">
+    <header class="sec-head">
+      <span class="sec-no mono" aria-hidden="true"></span>
+      <h2 class="sec-title serif" id="t-experience" data-split>Experience</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </header>
+    <ol class="xp" id="xpList"></ol>
+  </section>
+
+  <!-- ================= MY WORK (the projects; horizontal scroll on desktop) ================= -->
+  <section class="hz" id="projects" aria-labelledby="t-projects">
+    <div class="hz-sticky">
+      <header class="sec-head hz-head">
+        <span class="sec-no mono" aria-hidden="true"></span>
+        <h2 class="sec-title serif" id="t-projects" data-split>My work</h2>
+        <span class="sec-rule" aria-hidden="true"></span>
+        <span class="hz-count mono" aria-hidden="true"><b id="hzNow">01</b> / <span id="hzTotal">05</span></span>
+      </header>
+      <div class="hz-view" id="hzView">
+        <ul class="hz-track" id="hzTrack"></ul>
+      </div>
+      <div class="hz-bar" aria-hidden="true"><i id="hzBar"></i></div>
+    </div>
+  </section>
+
+  <!-- ================= QUOTE ================= -->
+  <section class="quote" id="quote" aria-label="A line I return to" data-field="0.85">
+    <figure>
+      <blockquote class="serif" id="quoteText" data-illuminate></blockquote>
+      <figcaption class="mono" id="quoteSource"></figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= PRESS ================= -->
+  <section class="sec" id="press" aria-labelledby="t-press">
+    <header class="sec-head">
+      <span class="sec-no mono" aria-hidden="true"></span>
+      <h2 class="sec-title serif" id="t-press" data-split>Press</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </header>
+    <div class="press" id="pressList"></div>
+  </section>
+
+  <!-- ================= SPEAKING ================= -->
+  <section class="sec" id="speaking" aria-labelledby="t-speaking">
+    <header class="sec-head">
+      <span class="sec-no mono" aria-hidden="true"></span>
+      <h2 class="sec-title serif" id="t-speaking" data-split>Speaking</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </header>
+    <div class="press" id="talkList"></div>
+  </section>
+
+  <!-- ================= BEYOND WORK ================= -->
+  <section class="sec" id="beyond" aria-labelledby="t-beyond">
+    <header class="sec-head">
+      <span class="sec-no mono" aria-hidden="true"></span>
+      <h2 class="sec-title serif" id="t-beyond" data-split>Beyond work</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </header>
+    <div class="beyond">
+      <ul class="beyond-list" id="beyondList"></ul>
+      <div class="shelf-wrap" id="shelfWrap">
+        <h3 class="kit-h mono">On the shelf</h3>
+        <ul class="shelf" id="shelf"></ul>
+        <span class="shelf-cue" id="shelfCue" aria-hidden="true" hidden></span>
+        <p class="shelf-read" id="shelfRead" aria-hidden="true">
+          <b class="serif"></b>
+          <span class="mono">Select a book to open it.</span>
+        </p>
+      </div>
+    </div>
+    <div class="gallery-wrap" id="galleryWrap">
+      <h3 class="kit-h mono">Gallery</h3>
+      <ul class="gallery" id="gallery"></ul>
+    </div>
+  </section>
+
+  <!-- ================= RECOGNITION ================= -->
+  <section class="sec" id="recognition" aria-labelledby="t-recognition">
+    <header class="sec-head">
+      <span class="sec-no mono" aria-hidden="true"></span>
+      <h2 class="sec-title serif" id="t-recognition" data-split>Recognition</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </header>
+    <ul class="rec" id="recList"></ul>
+  </section>
+
+  <!-- ================= TOOLKIT ================= -->
+  <section class="sec" id="toolkit" aria-labelledby="t-toolkit">
+    <header class="sec-head">
+      <span class="sec-no mono" aria-hidden="true"></span>
+      <h2 class="sec-title serif" id="t-toolkit" data-split>Toolkit</h2>
+      <span class="sec-rule" aria-hidden="true"></span>
+    </header>
+    <div class="kit">
+      <div class="kit-col">
+        <h3 class="kit-h mono">Tools</h3>
+        <ul class="chips chips-lg mono" id="kitTools"></ul>
+        <p class="kit-read"><b class="mono" aria-hidden="true"></b><span aria-live="polite">Select a tool to see what it is.</span></p>
+      </div>
+      <div class="kit-col">
+        <h3 class="kit-h mono">Areas</h3>
+        <ul class="chips chips-lg mono" id="kitAreas"></ul>
+        <p class="kit-read"><b class="mono" aria-hidden="true"></b><span aria-live="polite">Select an area to see what it covers.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section class="contact" id="contact" aria-labelledby="t-contact" data-field="1">
+    <p class="contact-kicker mono"><span class="sec-no" aria-hidden="true"></span> <span data-scramble>Contact</span></p>
+    <h2 class="contact-title serif" id="t-contact" data-split>Get in touch</h2>
+    <p class="contact-text" data-c="contactText"></p>
+    <div class="contact-row">
+      <a class="contact-mail mono" id="mailLink" href="#" data-trk="Send email"></a>
+      <button class="copy mono" id="copyBtn" type="button"><span id="copyLabel">Copy address</span></button>
+      <!-- Opens the print window with a one-page résumé built from content.js. -->
+      <button class="copy mono" id="resumeBtn" type="button" data-do="resume" data-trk="R&eacute;sum&eacute; as PDF"
+        aria-label="R&eacute;sum&eacute;: opens the print window with a one-page version. Choose Save as PDF there." title="Opens the print window. Choose Save as PDF there." hidden>R&eacute;sum&eacute; (PDF)</button>
+    </div>
+    <ul class="contact-links mono" id="contactLinks"></ul>
+  </section>
+
+</main>
+
+<footer class="foot mono">
+  <span>&copy; <span id="year">2026</span> <span data-c="name"></span></span>
+  <span>Static site. No analytics, no cookies.</span>
+  <span class="foot-links">
+    <button type="button" data-do="seen" hidden>What this page can see</button>
+    <button type="button" data-do="console" hidden>Console</button>
+    <button type="button" data-do="resume" hidden>R&eacute;sum&eacute;</button>
+    <a href="#top">Back to top</a>
+  </span>
+</footer>
+
+<!-- Image viewer -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer" hidden>
+  <button class="lb-close mono" id="lbClose" type="button">Close</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption class="mono" id="lbCap"></figcaption>
+  </figure>
+</div>
+
+<!-- "What this page can see about you": a list of what any website can read from a browser
+     without asking. js/seen.js fills it in when it opens; the text comes from content.js. -->
+<div class="seen" id="seen" role="dialog" aria-modal="true" aria-labelledby="seenTitle" hidden>
+  <div class="seen-box">
+    <button class="lb-close mono" id="seenClose" type="button">Close</button>
+    <p class="seen-kicker mono">Read by your browser, just now</p>
+    <h2 class="seen-title serif" id="seenTitle"></h2>
+    <p class="seen-intro" id="seenIntro"></p>
+    <dl class="seen-list" id="seenList"></dl>
+    <h3 class="kit-h mono">What it cannot see</h3>
+    <dl class="seen-list" id="seenCannot"></dl>
+    <p class="seen-note" id="seenNote"></p>
+  </div>
+</div>
+
+<!-- A book from the shelf: its cover, its author and a line from it. Filled in by js/site.js
+     from "books" in content.js. -->
+<div class="seen bk" id="bookBox" role="dialog" aria-modal="true" aria-labelledby="bkTitle" hidden>
+  <div class="bk-box">
+    <button class="lb-close mono" id="bkClose" type="button">Close</button>
+    <div class="bk-cover" id="bkCover"></div>
+    <div class="bk-text">
+      <p class="seen-kicker mono" id="bkCount"></p>
+      <h2 class="bk-title serif" id="bkTitle"></h2>
+      <p class="bk-author mono" id="bkAuthor"></p>
+      <blockquote class="bk-quote" id="bkQuote"><p class="serif"></p><footer class="mono"></footer></blockquote>
+      <a class="card-link" id="bkLink" target="_blank" rel="noopener" data-trk="Find this book">Find this book<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      <div class="bk-nav mono">
+        <button id="bkPrev" type="button">Previous</button>
+        <button id="bkNext" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Tracking reticle that follows the pointer and locks onto links, buttons and photos.
+     Mouse and trackpad only. Decorative: the normal cursor is still shown. -->
+<div class="trk" id="trk" aria-hidden="true">
+  <i class="trk-c tl"></i><i class="trk-c tr"></i><i class="trk-c bl"></i><i class="trk-c br"></i>
+  <i class="trk-k kt"></i><i class="trk-k kr"></i><i class="trk-k kb"></i><i class="trk-k kl"></i>
+  <span class="trk-t mono" id="trkText"></span>
+</div>
+
+<noscript>
+  <div class="noscript">
+    <p>This is the website of Lex Tungkasiri, a high school student working in cybersecurity and
+    open-source intelligence. It needs JavaScript to display its content. It covers work with
+    Trace Labs and the New Jersey Office of Homeland Security and Preparedness, the Anakrisis
+    investigation tool, research in AI and quantum computing, press, and recognition.</p>
+  </div>
+</noscript>
+
+<script src="content.js?v=2026-12-24a"></script>
+<script src="js/page.js?v=2026-12-24a"></script>
+<script>
+/* Colour palette: "theme" in content.js, or ?theme=name in the address to preview one. */
+(function () {
+  var q = /[?&]theme=([a-z]+)/.exec(location.search), kept = '';
+  try { kept = sessionStorage.getItem('theme') || ''; } catch (e) {}     // the palette button's choice, for this visit
+  var t = (q && q[1]) || kept || (window.SITE && window.SITE.theme) || 'chart';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<script src="js/field.js?v=2026-12-24a"></script>
+<script src="js/system.js?v=2026-12-24a"></script>
+<script src="js/boost.js?v=2026-12-24a"></script>
+<script src="js/impact.js?v=2026-12-24a"></script>
+<script src="js/site.js?v=2026-12-24a"></script>
+<script src="js/seen.js?v=2026-12-24a"></script>
+<script src="js/console.js?v=2026-12-24a"></script>
+</body>
+</html>

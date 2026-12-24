@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace">
+  <!-- Illustration for the medtech research card: a quantum circuit feeding a risk curve.
+       It is a drawing, not real data. Colours match the site's default "chart" palette. -->
+  <rect width="800" height="600" fill="#10161B"/>
+
+  <!-- chart registration marks -->
+  <g stroke="#A7C4A0" stroke-width="1" opacity=".22">
+    <path d="M94 60h12M100 54v12M294 60h12M300 54v12M494 60h12M500 54v12M694 60h12M700 54v12"/>
+    <path d="M94 540h12M100 534v12M294 540h12M300 534v12M494 540h12M500 534v12M694 540h12M700 534v12"/>
+  </g>
+
+  <text x="60" y="98" fill="#818D95" font-size="15" letter-spacing="2.4">QUANTUM CIRCUIT</text>
+  <text x="740" y="98" fill="#818D95" font-size="15" letter-spacing="2.4" text-anchor="end">ILLUSTRATION</text>
+
+  <!-- qubit wires -->
+  <g stroke="#AAB5BC" stroke-width="1.5" opacity=".7">
+    <path d="M110 150H660M110 210H660M110 270H660M110 330H660"/>
+  </g>
+  <g fill="#818D95" font-size="15">
+    <text x="60" y="155">q0</text><text x="60" y="215">q1</text><text x="60" y="275">q2</text><text x="60" y="335">q3</text>
+  </g>
+
+  <!-- H gates -->
+  <g fill="#10161B" stroke="#8CCBF5" stroke-width="1.8">
+    <rect x="140" y="132" width="36" height="36"/><rect x="140" y="192" width="36" height="36"/>
+    <rect x="140" y="252" width="36" height="36"/><rect x="140" y="312" width="36" height="36"/>
+  </g>
+  <g fill="#8CCBF5" font-size="17" text-anchor="middle">
+    <text x="158" y="156">H</text><text x="158" y="216">H</text><text x="158" y="276">H</text><text x="158" y="336">H</text>
+  </g>
+
+  <!-- entangling gates: a control dot linked to a target -->
+  <g stroke="#8CCBF5" stroke-width="1.8" fill="none">
+    <path d="M240 150V210M310 210V270M380 270V330"/>
+    <circle cx="240" cy="210" r="11"/><path d="M240 199v22M229 210h22"/>
+    <circle cx="310" cy="270" r="11"/><path d="M310 259v22M299 270h22"/>
+    <circle cx="380" cy="330" r="11"/><path d="M380 319v22M369 330h22"/>
+  </g>
+  <g fill="#8CCBF5"><circle cx="240" cy="150" r="5.5"/><circle cx="310" cy="210" r="5.5"/><circle cx="380" cy="270" r="5.5"/></g>
+
+  <!-- rotation gates -->
+  <g fill="#10161B" stroke="#A7C4A0" stroke-width="1.8">
+    <rect x="440" y="132" width="52" height="36"/><rect x="440" y="192" width="52" height="36"/>
+    <rect x="440" y="252" width="52" height="36"/><rect x="440" y="312" width="52" height="36"/>
+  </g>
+  <g fill="#A7C4A0" font-size="15" text-anchor="middle">
+    <text x="466" y="155">Ry</text><text x="466" y="215">Rz</text><text x="466" y="275">Ry</text><text x="466" y="335">Rz</text>
+  </g>
+
+  <!-- measurement -->
+  <g fill="#10161B" stroke="#FF6A4D" stroke-width="1.8">
+    <rect x="560" y="132" width="40" height="36"/><rect x="560" y="192" width="40" height="36"/>
+    <rect x="560" y="252" width="40" height="36"/><rect x="560" y="312" width="40" height="36"/>
+  </g>
+  <g stroke="#FF6A4D" stroke-width="1.6" fill="none">
+    <path d="M568 158a12 12 0 0 1 24 0M580 158l8-14"/><path d="M568 218a12 12 0 0 1 24 0M580 218l8-14"/>
+    <path d="M568 278a12 12 0 0 1 24 0M580 278l8-14"/><path d="M568 338a12 12 0 0 1 24 0M580 338l8-14"/>
+  </g>
+
+  <!-- results flow down into the curve -->
+  <path d="M680 150V392" stroke="#FF6A4D" stroke-width="1.5" stroke-dasharray="4 6" opacity=".8"/>
+  <path d="M660 150h20M660 210h20M660 270h20M660 330h20" stroke="#FF6A4D" stroke-width="1.5" opacity=".8"/>
+
+  <!-- risk over time -->
+  <text x="60" y="420" fill="#818D95" font-size="15" letter-spacing="2.4">RISK OVER TIME</text>
+  <path d="M110 440V530H700" stroke="#AAB5BC" stroke-width="1.5" fill="none" opacity=".7"/>
+  <path d="M110 470H700" stroke="#818D95" stroke-width="1" stroke-dasharray="3 7" opacity=".7"/>
+  <path d="M110 524C230 520 320 512 410 494S590 452 700 444" stroke="#FF6A4D" stroke-width="2.4" fill="none"/>
+  <path d="M110 524C230 520 320 512 410 494S590 452 700 444V530H110Z" fill="#FF6A4D" opacity=".08"/>
+  <circle cx="545" cy="470" r="5" fill="#FF6A4D"/>
+  <g fill="#818D95" font-size="13">
+    <text x="110" y="552">treatment</text><text x="700" y="552" text-anchor="end">years after</text>
+  </g>
+</svg>
